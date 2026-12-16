@@ -1,0 +1,187 @@
+openapi: 3.1.0
+info:
+  title: AxeBG
+  version: 1.0.0
+  description: >-
+    Remove image backgrounds with AxeBG. Download 3 full-resolution images
+    a day. No account, no watermark, no card. Get a key at https://axebg.com
+servers:
+  - url: https://axebg.com
+paths:
+  /v1/removebg:
+    post:
+      operationId: removeBackground
+      summary: Remove the background from one image
+      description: >-
+        Cut out the subject of one image from a public URL or base64 data.
+        Prefer image_url. Base64 must stay small because action payloads are
+        size limited. The preview size is 0.25MP. Use full for final output.
+      x-openai-isConsequential: true
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                image_url:
+                  type: string
+                  format: uri
+                  description: Public http or https URL of the source image. Preferred input.
+                image_file_b64:
+                  type: string
+                  description: Base64 image data, small images only. A data prefix is allowed.
+                size:
+                  type: string
+                  enum: [preview, small, regular, medium, hd, full, 4k, auto, 50MP]
+                  default: preview
+                  description: preview is 0.25MP for a quick check. full is the publishable result.
+                format:
+                  type: string
+                  enum: [png, jpg, webp, auto]
+                  default: png
+                bg_color:
+                  type: string
+                  description: Hex such as FFFFFF for pure white, or a colour name. Omit for transparent.
+                  example: FFFFFF
+                type:
+                  type: string
+                  enum: [auto, person, product, car]
+                  default: auto
+      responses:
+        "200":
+          description: The cutout, returned as JSON because the action asks for it.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      result_b64:
+                        type: string
+                        description: Base64 cutout image. Can be large at full size.
+                      result_url:
+                        type: string
+                        description: Short lived download URL. Fetch promptly, never store it.
+                      width:
+                        type: integer
+                      height:
+                        type: integer
+                      credits_charged:
+                        type: number
+                      free_call:
+                        type: boolean
+        "400":
+          description: Bad request, for example a missing image.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Missing or invalid API key.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "402":
+          description: Balance too low for that size. Nothing was charged.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Rate limited. Retry after the stated seconds.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /v1/account:
+    get:
+      operationId: getAccount
+      summary: Read credit balance and free calls remaining
+      description: Check the balance before a batch of cutouts.
+      x-openai-isConsequential: false
+      security:
+        - ApiKeyAuth: []
+      responses:
+        "200":
+          description: Account attributes.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      attributes:
+                        type: object
+                        properties:
+                          credits:
+                            type: object
+                            properties:
+                              total:
+                                type: number
+                              subscription:
+                                type: number
+                              payg:
+                                type: number
+                              enterprise:
+                                type: number
+                          api:
+                            type: object
+                            properties:
+                              free_calls:
+                                type: integer
+                              sizes:
+                                type: string
+        "401":
+          description: Missing or invalid API key.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /v1/health:
+    get:
+      operationId: getHealth
+      summary: Check AxeBG service status
+      description: No key needed. Use when a call fails for no clear reason.
+      x-openai-isConsequential: false
+      responses:
+        "200":
+          description: Healthy.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                required: [ok]
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+      description: Your AxeBG key from https://axebg.com (account page).
+  schemas:
+    Error:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              code:
+                type: string
+              detail:
+                type: string
+            required: [title, code]

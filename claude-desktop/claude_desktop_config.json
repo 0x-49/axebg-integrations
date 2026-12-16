@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "axebg": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "axebg-mcp"
+      ],
+      "env": {
+        "AXEBG_API_KEY": "YOUR_AXEBG_API_KEY"
+      }
+    }
+  }
+}

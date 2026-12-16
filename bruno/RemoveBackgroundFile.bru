@@ -1,0 +1,28 @@
+meta {
+  name: Remove background (file upload)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/v1/removebg
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{axebg_api_key}}
+}
+
+body:multipart-form {
+  image_file: @file()
+  size: full
+  format: png
+}
+
+docs {
+  Returns image bytes. Check X-Credits-Charged, X-Width and X-Height in the
+  response headers, then save the body as your cutout. Add bg_color: FFFFFF
+  for a pure white background; omit it for transparent. size is one of
+  preview, small, regular, medium, hd, full, 4k, auto, 50MP.
+}

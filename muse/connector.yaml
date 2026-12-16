@@ -1,0 +1,6 @@
+id: "custom.axebg"
+title: "AxeBG"
+description: "Remove image backgrounds, check credit balance and service health through the AxeBG API."
+include_in_prompt: true
+require_auth: true
+aliases: ["background remover", "remove background", "removebg"]

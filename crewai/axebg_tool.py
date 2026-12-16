@@ -1,0 +1,90 @@
+"""AxeBG background removal as a CrewAI tool.
+
+Install: pip install crewai
+Set AXEBG_API_KEY in the environment. Get a key at https://axebg.com/api
+
+CrewAI custom tool form: subclass crewai.tools.BaseTool, declare
+name, description and a pydantic args_schema, implement _run.
+Pass an instance in Agent(tools=[AxeBGRemoveBackgroundTool()]).
+"""
+
+from __future__ import annotations
+
+from typing import Any, Dict, Optional, Type
+
+from crewai.tools import BaseTool
+from pydantic import BaseModel, Field, PrivateAttr
+
+from axebg_client import AxeBGClient
+
+
+class RemoveBackgroundInput(BaseModel):
+    image_url: Optional[str] = Field(
+        default=None, description="Public http(s) URL of the source image."
+    )
+    image_file_b64: Optional[str] = Field(
+        default=None, description="Base64 encoded source image."
+    )
+    image_path: Optional[str] = Field(
+        default=None, description="Path to a local source image file."
+    )
+    size: str = Field(
+        default="preview",
+        description="preview (0.25MP), medium, hd, or full for full resolution.",
+    )
+    format: str = Field(default="png", description="png, jpg, webp, or auto.")
+    bg_color: Optional[str] = Field(
+        default=None,
+        description="Hex colour such as FFFFFF for white. Omit for transparent.",
+    )
+    type: str = Field(default="auto", description="auto, person, product, or car.")
+    output_path: Optional[str] = Field(
+        default=None,
+        description="Where to save the cutout, for example cutout.png.",
+    )
+
+
+class AxeBGRemoveBackgroundTool(BaseTool):
+    name: str = "remove_background"
+    description: str = (
+        "Remove the background from an image with AxeBG and return the cutout. "
+        "Provide exactly one image source: image_url (public http or https URL), "
+        "image_file_b64 (base64 encoded image), or image_path (local file). "
+        "size defaults to preview, a 0.25MP image; use size full for full "
+        "resolution. Set bg_color to FFFFFF for a pure white background, or "
+        "leave it empty for transparency. Set output_path to save the cutout "
+        "to disk and get the path back; without output_path the cutout is "
+        "returned as result_b64, which is large, so prefer output_path."
+    )
+    args_schema: Type[BaseModel] = RemoveBackgroundInput
+
+    # Private attribute, not part of args_schema: lets tests and
+    # advanced users inject a configured client.
+    _client: Optional[AxeBGClient] = PrivateAttr(default=None)
+
+    def __init__(self, client: Optional[AxeBGClient] = None, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._client = client
+
+    def _run(
+        self,
+        image_url: Optional[str] = None,
+        image_file_b64: Optional[str] = None,
+        image_path: Optional[str] = None,
+        size: str = "preview",
+        format: str = "png",
+        bg_color: Optional[str] = None,
+        type: str = "auto",
+        output_path: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        client = self._client or AxeBGClient()
+        return client.remove_background(
+            image_url=image_url,
+            image_file_b64=image_file_b64,
+            image_path=image_path,
+            size=size,
+            format=format,
+            bg_color=bg_color,
+            type=type,
+            output_path=output_path,
+        )

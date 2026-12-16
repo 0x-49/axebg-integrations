@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "axebg": {
+      "type": "remote",
+      "url": "https://axebg.com/api/mcp",
+      "enabled": true,
+      "oauth": false,
+      "headers": {
+        "X-Api-Key": "{env:AXEBG_API_KEY}"
+      }
+    }
+  }
+}

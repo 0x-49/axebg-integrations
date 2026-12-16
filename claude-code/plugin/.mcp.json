@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "axebg": {
+      "type": "http",
+      "url": "https://axebg.com/api/mcp",
+      "headers": {
+        "X-Api-Key": "${AXEBG_API_KEY}"
+      }
+    }
+  }
+}

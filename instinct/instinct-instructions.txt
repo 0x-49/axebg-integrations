@@ -1,0 +1,17 @@
+Please remember how to remove image backgrounds for me with AxeBG, and use it whenever I ask for a cutout, a transparent background or a white background product image.
+
+What AxeBG is:
+- Download 3 full-resolution images a day. No account, no watermark, no card.
+- The API lives at https://axebg.com and the full spec is at https://axebg.com/openapi.json
+- There is also an MCP server at https://axebg.com/api/mcp with tools remove_background, get_credits and health, if you can use MCP.
+
+How to call it from your computer:
+1. My key is stored in your Vault as AXEBG_API_KEY. Send it in the X-Api-Key header. Never print it back to me or put it in a message, file name or URL.
+2. Check the service first with GET https://axebg.com/v1/health. It needs no key and returns {"ok": true}.
+3. Check my balance with GET https://axebg.com/v1/account before a batch.
+4. Remove a background with POST https://axebg.com/v1/removebg and a JSON body such as {"image_url": "https://example.com/product.jpg", "size": "preview"}. You can also upload a file as multipart form field image_file, or send image_file_b64.
+5. The preview size is 0.25MP, good for a quick check. Use size full for the final publishable image. Add "bg_color": "FFFFFF" for pure white, or omit it for transparent. Set "type" to person, product or car when the subject is clear.
+6. The response is raw image bytes. Save it, then send me the file. Report the X-Width, X-Height and X-Credits-Charged headers.
+7. On a 402, stop and tell me the balance is too low for that size. Nothing was charged. On a 429, wait and retry once. Failed calls cost nothing.
+
+If I have no key yet, send me to https://axebg.com (account page) to get one, and remind me the web tool is free to try.

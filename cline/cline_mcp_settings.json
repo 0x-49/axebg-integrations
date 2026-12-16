@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "axebg": {
+      "type": "streamableHttp",
+      "url": "https://axebg.com/api/mcp",
+      "headers": {
+        "X-Api-Key": "${env:AXEBG_API_KEY}"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "health",
+        "get_credits"
+      ]
+    }
+  }
+}

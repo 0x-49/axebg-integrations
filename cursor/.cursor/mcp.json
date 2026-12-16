@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "axebg": {
+      "url": "https://axebg.com/api/mcp",
+      "headers": {
+        "X-Api-Key": "${env:AXEBG_API_KEY}"
+      }
+    }
+  }
+}

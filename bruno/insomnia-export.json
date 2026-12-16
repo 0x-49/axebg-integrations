@@ -1,0 +1,95 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "axebg-integrations",
+  "resources": [
+    {
+      "_id": "wrk_axebg",
+      "_type": "workspace",
+      "name": "AxeBG API"
+    },
+    {
+      "_id": "env_axebg",
+      "_type": "environment",
+      "parentId": "wrk_axebg",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "https://axebg.com",
+        "axebg_api_key": "axe_test_replace_me"
+      }
+    },
+    {
+      "_id": "req_health",
+      "_type": "request",
+      "parentId": "wrk_axebg",
+      "name": "Health",
+      "method": "GET",
+      "url": "{{ _.base_url }}/v1/health",
+      "headers": []
+    },
+    {
+      "_id": "req_account",
+      "_type": "request",
+      "parentId": "wrk_axebg",
+      "name": "Account",
+      "method": "GET",
+      "url": "{{ _.base_url }}/v1/account",
+      "headers": [
+        {
+          "name": "X-Api-Key",
+          "value": "{{ _.axebg_api_key }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_remove_url",
+      "_type": "request",
+      "parentId": "wrk_axebg",
+      "name": "Remove background (image URL)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/v1/removebg",
+      "headers": [
+        {
+          "name": "X-Api-Key",
+          "value": "{{ _.axebg_api_key }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"image_url\": \"https://example.com/product.jpg\",\n  \"size\": \"full\"\n}"
+      }
+    },
+    {
+      "_id": "req_remove_file",
+      "_type": "request",
+      "parentId": "wrk_axebg",
+      "name": "Remove background (file upload)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/v1/removebg",
+      "headers": [
+        {
+          "name": "X-Api-Key",
+          "value": "{{ _.axebg_api_key }}"
+        }
+      ],
+      "body": {
+        "mimeType": "multipart/form-data",
+        "params": [
+          {
+            "name": "image_file",
+            "type": "file",
+            "fileName": ""
+          },
+          {
+            "name": "size",
+            "value": "full"
+          }
+        ]
+      }
+    }
+  ]
+}

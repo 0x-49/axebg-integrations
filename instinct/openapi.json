@@ -1,0 +1,666 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AxeBG API",
+    "version": "1.0.0",
+    "description": "Background removal API, remove.bg-compatible, plus a remote MCP server for AI agents. Download 3 full-resolution images a day. No account, no watermark, no card. Pay-as-you-go credits never expire.",
+    "contact": {
+      "url": "https://axebg.com/background-remover-api"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://axebg.com"
+    }
+  ],
+  "paths": {
+    "/v1/removebg": {
+      "post": {
+        "summary": "Alias of /v1.0/removebg",
+        "description": "Exactly one of image_file / image_file_b64 / image_url. Preview size is 0.25MP. Failed calls cost nothing.",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image_file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "image_file_b64": {
+                    "type": "string"
+                  },
+                  "image_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "preview",
+                      "small",
+                      "regular",
+                      "medium",
+                      "hd",
+                      "full",
+                      "4k",
+                      "auto",
+                      "50MP"
+                    ],
+                    "default": "preview",
+                    "description": "preview/small/regular max 0.25MP. Never upscaled."
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "png",
+                      "jpg",
+                      "webp",
+                      "auto"
+                    ],
+                    "default": "png"
+                  },
+                  "bg_color": {
+                    "type": "string",
+                    "description": "Hex (FFFFFF) or colour name. Omit for transparent.",
+                    "example": "FFFFFF"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "person",
+                      "product",
+                      "car"
+                    ],
+                    "default": "auto"
+                  }
+                }
+              }
+            },
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image_file_b64": {
+                    "type": "string"
+                  },
+                  "image_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "preview",
+                      "small",
+                      "regular",
+                      "medium",
+                      "hd",
+                      "full",
+                      "4k",
+                      "auto",
+                      "50MP"
+                    ],
+                    "default": "preview",
+                    "description": "preview/small/regular max 0.25MP. Never upscaled."
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "png",
+                      "jpg",
+                      "webp",
+                      "auto"
+                    ],
+                    "default": "png"
+                  },
+                  "bg_color": {
+                    "type": "string",
+                    "description": "Hex (FFFFFF) or colour name. Omit for transparent.",
+                    "example": "FFFFFF"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "person",
+                      "product",
+                      "car"
+                    ],
+                    "default": "auto"
+                  }
+                }
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image_file_b64": {
+                    "type": "string"
+                  },
+                  "image_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "size": {
+                    "type": "string",
+                    "enum": [
+                      "preview",
+                      "small",
+                      "regular",
+                      "medium",
+                      "hd",
+                      "full",
+                      "4k",
+                      "auto",
+                      "50MP"
+                    ],
+                    "default": "preview",
+                    "description": "preview/small/regular max 0.25MP. Never upscaled."
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "png",
+                      "jpg",
+                      "webp",
+                      "auto"
+                    ],
+                    "default": "png"
+                  },
+                  "bg_color": {
+                    "type": "string",
+                    "description": "Hex (FFFFFF) or colour name. Omit for transparent.",
+                    "example": "FFFFFF"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "person",
+                      "product",
+                      "car"
+                    ],
+                    "default": "auto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cutout image bytes (or JSON with result_b64 if Accept: application/json)",
+            "headers": {
+              "X-Credits-Charged": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Free-Call": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Width": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Height": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Type": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Foreground-Left": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Foreground-Top": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Foreground-Right": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Foreground-Bottom": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Size": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Job-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Result-Url": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Result-Expires-At": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "result_b64": {
+                          "type": "string"
+                        },
+                        "result_url": {
+                          "type": "string"
+                        },
+                        "width": {
+                          "type": "integer"
+                        },
+                        "height": {
+                          "type": "integer"
+                        },
+                        "credits_charged": {
+                          "type": "number"
+                        },
+                        "free_call": {
+                          "type": "boolean"
+                        },
+                        "sandbox": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "detail": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "code"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "detail": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "code"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Insufficient credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "detail": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "code"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "File too large: direct upload over 4 MB, image_url over 25 MB, or over 40 megapixels (file_too_large / image_too_large)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "detail": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "code",
+                          "detail"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported format: the file is not a JPG, PNG or WebP image (unsupported_format)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "detail": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "code",
+                          "detail"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded (500 MP-weighted units/min)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "detail": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "code"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/account": {
+      "get": {
+        "summary": "Alias of /v1.0/account",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Account attributes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "attributes": {
+                          "type": "object",
+                          "properties": {
+                            "credits": {
+                              "type": "object",
+                              "properties": {
+                                "total": {
+                                  "type": "number"
+                                },
+                                "subscription": {
+                                  "type": "number"
+                                },
+                                "payg": {
+                                  "type": "number"
+                                },
+                                "enterprise": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "api": {
+                              "type": "object",
+                              "properties": {
+                                "free_calls": {
+                                  "type": "integer"
+                                },
+                                "sizes": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "detail": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "code"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "summary": "Service status (no auth). Body is { ok: boolean } only.",
+        "responses": {
+          "200": {
+            "description": "Healthy: { ok: true }",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Degraded: { ok: false }",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Api-Key",
+        "description": "axe_live_\u2026 or axe_test_\u2026 key"
+      }
+    }
+  }
+}

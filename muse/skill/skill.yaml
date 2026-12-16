@@ -1,0 +1,5 @@
+name: "remove_backgrounds_axebg"
+title: "Remove Backgrounds With AxeBG"
+description: "Cut out product, portrait, car and logo images with AxeBG when the user wants a transparent or plain background."
+category: "Work and knowledge"
+include_in_prompt: true

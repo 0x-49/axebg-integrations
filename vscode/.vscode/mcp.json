@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "axebg-api-key",
+      "description": "AxeBG API key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "axebg": {
+      "type": "http",
+      "url": "https://axebg.com/api/mcp",
+      "headers": {
+        "X-Api-Key": "${input:axebg-api-key}"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+name: Remove backgrounds from changed images
+on:
+  push:
+    paths: ["assets/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cutouts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # needed so the action can diff changed files
+      - name: Remove backgrounds
+        uses: axebg/remove-background-action@v1 # replace with this folder's repo
+        with:
+          api-key: ${{ secrets.AXEBG_API_KEY }}
+          # files: |          # optional: explicit paths or globs, one per line
+          #   assets/*.jpg
+          output-dir: assets/cutouts
+          size: full
+      - name: Commit cutouts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/cutouts
+          git diff --cached --quiet || git commit -m "Add AxeBG cutouts"
+          git push

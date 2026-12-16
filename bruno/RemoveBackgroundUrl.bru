@@ -1,0 +1,22 @@
+meta {
+  name: Remove background (image URL)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/v1/removebg
+  body: json
+  auth: none
+}
+
+headers {
+  X-Api-Key: {{axebg_api_key}}
+}
+
+body:json {
+  {
+    "image_url": "https://example.com/product.jpg",
+    "size": "full"
+  }
+}

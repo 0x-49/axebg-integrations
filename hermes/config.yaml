@@ -1,0 +1,9 @@
+# Merge this block into ~/.hermes/config.yaml
+# Put your key in ~/.hermes/.env as: AXEBG_API_KEY=your-key-here
+mcp_servers:
+  axebg:
+    url: "https://axebg.com/api/mcp"
+    headers:
+      X-Api-Key: "${AXEBG_API_KEY}"
+    timeout: 120
+    connect_timeout: 60

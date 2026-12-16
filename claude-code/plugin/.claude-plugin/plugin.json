@@ -1,0 +1,9 @@
+{
+  "name": "axebg",
+  "description": "Remove image backgrounds with AxeBG MCP tools and a bundled skill.",
+  "version": "1.0.0",
+  "author": {
+    "name": "AxeBG"
+  },
+  "homepage": "https://axebg.com"
+}

@@ -1,0 +1,62 @@
+name: AxeBG background removal
+description: Remove backgrounds from images in your repo with the AxeBG API.
+author: AxeBG
+branding:
+  icon: scissors
+  color: purple
+inputs:
+  api-key:
+    description: AxeBG API key. Store it as a repository secret, never in plain text.
+    required: true
+  files:
+    description: >-
+      Images to process, one path or glob per line (for example
+      assets/*.jpg). Globs are expanded by the action.
+    required: false
+    default: ""
+  changed-only:
+    description: >-
+      When true (and files is empty), process images changed in the
+      triggering push or pull request.
+    required: false
+    default: "true"
+  output-dir:
+    description: Folder for cutouts. Empty means next to each source file.
+    required: false
+    default: ""
+  suffix:
+    description: Suffix added before the extension, for example -cutout.
+    required: false
+    default: "-cutout"
+  size:
+    description: "preview, small, regular, medium, hd, full, 4k, auto or 50MP"
+    required: false
+    default: "full"
+  bg-color:
+    description: Background colour hex, for example FFFFFF. Empty means transparent.
+    required: false
+    default: ""
+  format:
+    description: png, jpg, webp or auto
+    required: false
+    default: "png"
+outputs:
+  processed:
+    description: Number of images processed.
+    value: ${{ steps.remove.outputs.processed }}
+runs:
+  using: composite
+  steps:
+    - name: Remove backgrounds
+      id: remove
+      shell: bash
+      env:
+        AXEBG_API_KEY: ${{ inputs.api-key }}
+        INPUT_FILES: ${{ inputs.files }}
+        INPUT_CHANGED_ONLY: ${{ inputs.changed-only }}
+        INPUT_OUTPUT_DIR: ${{ inputs.output-dir }}
+        INPUT_SUFFIX: ${{ inputs.suffix }}
+        INPUT_SIZE: ${{ inputs.size }}
+        INPUT_BG_COLOR: ${{ inputs.bg-color }}
+        INPUT_FORMAT: ${{ inputs.format }}
+      run: node "${{ github.action_path }}/index.mjs"
